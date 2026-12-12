@@ -1,58 +1,104 @@
-<img width="2560" height="1440" alt="Madinaty_DEPI_Infographic" src="https://github.com/user-attachments/assets/eb4e753e-70ec-4583-ac4d-f977cb89cdc7" />
-# مدينتي — Madinaty
 
-> **المنصة الوطنية الموحدة للإبلاغ عن مشاكل البنية التحتية والبيئة ومتابعتها**  
-> An Arabic-first, RTL, mobile-first municipal reporting and resolution platform.
+# **مدينتي | Madinaty**
+
+
+
+> **A Unified National Platform for Reporting and Tracking Infrastructure and Environmental Issues.**
+>
+> An Arabic-first, RTL, mobile-first municipal platform that connects citizens with local authorities, enabling transparent issue reporting, efficient resolution tracking, and improved public services.
+
+## Madinaty – Project Infographic
+<img width="2560" height="1440" alt="Madinaty_DEPI_Infographic" src="https://github.com/user-attachments/assets/c3513490-4aed-438b-a317-970ab0860c1d" />
+
+---
+
+## Table of Contents
+
+- [Project Overview](#1-project-overview--governance)
+- [Technology Stack](#2-technology-stack)
+- [Getting Started](#3-getting-started)
+- [Default Development Accounts](#4-default-seed-accounts-development-only)
+- [Available Scripts](#5-available-scripts)
+- [Verification & Acceptance Criteria](#6-verification-status--acceptance-criteria-phase-1)
+- [Phase 1 Scope & Dependencies](#7-phase-1-boundaries--outstanding-dependencies)
 
 ---
 
 ## 1. Project Overview & Governance
 
-Madinaty connects citizens directly with municipal authorities to report public infrastructure issues (road hazards, street lighting outages, waste accumulation, sewage leaks, public park maintenance). The project follows strict phased development, automated verification, and mandatory architectural rules defined in:
+**Madinaty** is a centralized municipal reporting and resolution platform designed to bridge the gap between citizens and government authorities.
 
-- [`MADINATY_COMPLETE_PROJECT_BLUEPRINT_EN.md`](./MADINATY_COMPLETE_PROJECT_BLUEPRINT_EN.md) — Authoritative project blueprint.
-- [`docs/PHASE_0_AUDIT.md`](./docs/PHASE_0_AUDIT.md) — Discovery audit & authoritative 9-status transition matrix.
-- [`docs/IMPLEMENTATION_BACKLOG.md`](./docs/IMPLEMENTATION_BACKLOG.md) — Work sequencing & acceptance criteria across all 6 phases.
-- [`docs/DECISIONS_REQUIRED.md`](./docs/DECISIONS_REQUIRED.md) — Governance register for operational & business decisions.
+It enables citizens to report public infrastructure and environmental issues, including:
+
+- Road damage and infrastructure hazards.
+- Street lighting outages.
+- Waste accumulation and illegal dumping.
+- Sewage leaks and drainage problems.
+- Public parks and shared-space maintenance.
+
+The platform follows a structured, phased development approach with automated verification, strict access control, and mandatory architectural standards.
+
+### Project Documentation
+
+The following documents serve as the project's authoritative technical and governance references:
+
+| Document                                                                                 | Description                                                                           |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [MADINATY_COMPLETE_PROJECT_BLUEPRINT_EN.md](./MADINATY_COMPLETE_PROJECT_BLUEPRINT_EN.md) | Complete project blueprint and architectural guidelines.                              |
+| [PHASE_0_AUDIT.md](./docs/PHASE_0_AUDIT.md)                                              | Discovery audit and authoritative 9-status transition matrix.                         |
+| [IMPLEMENTATION_BACKLOG.md](./docs/IMPLEMENTATION_BACKLOG.md)                            | Implementation roadmap, task sequencing, and acceptance criteria across all 6 phases. |
+| [DECISIONS_REQUIRED.md](./docs/DECISIONS_REQUIRED.md)                                    | Governance register for pending operational and business decisions.                   |
 
 ---
 
-## 2. Technology Stack (Phase 1 Approved)
+## 2. Technology Stack
 
-| Layer | Technology |
-|---|---|
-| **Framework** | Next.js 16 (App Router, Turbopack, React 19) + TypeScript |
-| **Styling** | Tailwind CSS + RTL native text direction |
-| **Typography** | Cairo (`next/font/google`) with Arabic & Latin subsets |
-| **Database & ORM** | PostgreSQL 18+ & Prisma 7 (`@prisma/adapter-pg` driver adapter) |
+The following technologies are approved for Phase 1.
+
+| Layer              | Technology                                                         |
+| ------------------ | ------------------------------------------------------------------ |
+| **Framework**      | Next.js 16 (App Router, Turbopack, React 19) + TypeScript          |
+| **Styling**        | Tailwind CSS + Native RTL text direction                           |
+| **Typography**     | Cairo (`next/font/google`) with Arabic and Latin subsets           |
+| **Database & ORM** | PostgreSQL 18+ + Prisma 7 (`@prisma/adapter-pg`)                   |
 | **Authentication** | Better Auth (Email & Password, secure sessions, password recovery) |
-| **Validation** | Zod (strict environment & input validation) |
-| **Unit Testing** | Vitest 5 + `@vitejs/plugin-react` |
-| **E2E Testing** | Playwright (Chromium test suites) |
-| **CI/CD** | GitHub Actions (`.github/workflows/ci.yml`) |
+| **Validation**     | Zod (strict environment and input validation)                      |
+| **Unit Testing**   | Vitest 5 + `@vitejs/plugin-react`                                  |
+| **E2E Testing**    | Playwright (Chromium test suites)                                  |
+| **CI/CD**          | GitHub Actions (`.github/workflows/ci.yml`)                        |
 
 ---
 
 ## 3. Getting Started
 
-### Prerequisites
-- **Node.js:** v24.0+ (Tested on v24.20.0)
-- **Package Manager:** `npm` (v11+) or `pnpm`
-- **PostgreSQL:** Accessible PostgreSQL 15+ database instance (Local or Neon)
+Follow these steps to set up the project locally.
 
-### 1. Clone & Install Dependencies
+### Prerequisites
+
+Make sure the following tools are installed:
+
+- **Node.js:** v24.0+ (Tested on v24.20.0).
+- **Package Manager:** npm (v11+) or pnpm.
+- **PostgreSQL:** Accessible PostgreSQL 15+ database instance (Local or Neon).
+
+### Step 1. Clone the Repository
+
 ```bash
 git clone https://github.com/demianeid/madinaty.git
 cd madinaty
 npm install
 ```
 
-### 2. Environment Configuration
-Copy `.env.example` to `.env.local`:
+### Step 2. Configure Environment Variables
+
+Copy the example environment file:
+
 ```bash
 cp .env.example .env.local
 ```
-Ensure `DATABASE_URL` and `BETTER_AUTH_SECRET` are configured:
+
+Configure the required environment variables:
+
 ```dotenv
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/madinaty?schema=public"
 BETTER_AUTH_SECRET="madinaty-development-super-secret-key-at-least-32-chars-long"
@@ -61,7 +107,12 @@ NEXT_PUBLIC_APP_URL="http://localhost:3000"
 NODE_ENV="development"
 ```
 
-### 3. Database Initialization & Seeding
+> **Security Notice:** Never commit `.env.local` or expose sensitive credentials in your repository.
+
+### Step 3. Initialize the Database
+
+Validate the Prisma schema, generate the client, synchronize the database, and seed the initial data:
+
 ```bash
 # Validate Prisma schema
 npx prisma validate
@@ -69,73 +120,138 @@ npx prisma validate
 # Generate Prisma Client
 npm run db:generate
 
-# Apply migrations (or push schema in development)
+# Apply schema to the development database
 npx prisma db push
 
 # Seed initial authorities, categories, and test users
 npm run db:seed
 ```
 
-### 4. Run Development Server
+### Step 4. Start the Development Server
+
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+Open your browser and navigate to:
+
+[http://localhost:3000](http://localhost:3000)
 
 ---
 
 ## 4. Default Seed Accounts (Development Only)
 
-All default development accounts use the password: **`Password1234!`**
+The following accounts are automatically created for local development and testing.
 
-| Role | Email | Password | Status | Initial Scope |
-|---|---|---|---|---|
-| **System Administrator** | `admin@madinaty.local` | `Password1234!` | `ACTIVE` | Global system administration & audit logs |
-| **Authority Staff** | `staff.works@madinaty.local` | `Password1234!` | `ACTIVE` | Municipal Works Authority (`municipal-works`) |
-| **Citizen** | `citizen@madinaty.local` | `Password1234!` | `ACTIVE` | Citizen reporting & tracking |
+**Default Password:** `Password1234!`
+
+| Role                     | Email                        | Password        | Status   | Initial Scope                                 |
+| ------------------------ | ---------------------------- | --------------- | -------- | --------------------------------------------- |
+| **System Administrator** | `admin@madinaty.local`       | `Password1234!` | `ACTIVE` | Global system administration and audit logs   |
+| **Authority Staff**      | `staff.works@madinaty.local` | `Password1234!` | `ACTIVE` | Municipal Works Authority (`municipal-works`) |
+| **Citizen**              | `citizen@madinaty.local`     | `Password1234!` | `ACTIVE` | Citizen reporting and issue tracking          |
+
+> **Important:** These are development-only credentials. Never use them in production environments.
 
 ---
 
 ## 5. Available Scripts
 
-| Script | Purpose |
-|---|---|
-| `npm run dev` | Starts Next.js development server with Turbopack |
-| `npm run build` | Builds optimized production bundle |
-| `npm run start` | Starts Next.js production server |
-| `npm run lint` | Runs ESLint analysis (0 warnings enforced) |
-| `npm run typecheck` | Runs strict TypeScript compiler check (`tsc --noEmit`) |
-| `npm test` | Runs Vitest unit & integration test suites |
-| `npm run test:e2e` | Runs Playwright end-to-end browser tests |
-| `npm run db:generate` | Generates Prisma Client types |
-| `npm run db:seed` | Seeds database reference data |
+| Command               | Description                                           |
+| --------------------- | ----------------------------------------------------- |
+| `npm run dev`         | Starts the Next.js development server with Turbopack. |
+| `npm run build`       | Creates an optimized production build.                |
+| `npm run start`       | Starts the production server.                         |
+| `npm run lint`        | Runs ESLint analysis (zero warnings enforced).        |
+| `npm run typecheck`   | Runs strict TypeScript checks (`tsc --noEmit`).       |
+| `npm test`            | Runs Vitest unit and integration test suites.         |
+| `npm run test:e2e`    | Runs Playwright end-to-end browser tests.             |
+| `npm run db:generate` | Generates Prisma Client types.                        |
+| `npm run db:seed`     | Seeds database reference data.                        |
 
 ---
 
 ## 6. Verification Status & Acceptance Criteria (Phase 1)
 
-- [x] **Project Scaffolding:** Next.js App Router + TypeScript in strict mode.
-- [x] **Arabic RTL Design:** `dir="rtl"`, Cairo Google Font, and responsive mobile-first Tailwind design system.
-- [x] **Strict Environment Guard:** `lib/env.ts` with Zod validation and detection of exposed secret keys with `NEXT_PUBLIC_` prefixes.
-- [x] **Complete Database Schema:** `prisma/schema.prisma` modeling all 17 domain entities and 9 authoritative statuses with Prisma 7 PostgreSQL driver adapter (`@prisma/adapter-pg`).
-- [x] **Authentication Core:** Better Auth route handler (`app/api/auth/[...all]`), React client (`lib/auth/auth-client.ts`), and localized Arabic auth flows (Login, Register, Forgot Password, Reset Password, Verify Email).
-- [x] **Server-Side Authorization & Guards:** `lib/auth/guards.ts` with `requireUser`, `requireRole`, `requireAuthorityScope`, `requireReportAccess` (IDOR prevention), and immediate revocation check for suspended accounts.
-- [x] **Immutable Audit Logging:** `lib/audit/logger.ts` for recording sensitive actions.
-- [x] **Lifecycle & Reference Generator:** `lib/reports/lifecycle.ts` enforcing the authoritative 9-status state machine and collision-resistant `MD-XXXX-XXXX` references.
-- [x] **Automated Tests:**
-  - **Vitest:** 30 unit tests covering lifecycle transitions, role guards, IDOR rules, and environment validation.
-  - **Playwright:** 4 E2E tests verifying Arabic RTL rendering, emergency guidance banner, unauthenticated dashboard protection, registration mismatch validation, and generic password recovery feedback.
-  - **ESLint & TypeScript:** 0 errors, 0 warnings.
-  - **Next.js Production Build:** `npm run build` succeeds cleanly.
-- [x] **CI/CD:** `.github/workflows/ci.yml` configured for lint, typecheck, schema validation, unit tests, and production build verification.
+Phase 1 has been completed, with the following implementation milestones verified:
+
+### Core Infrastructure
+
+- [x] **Project Scaffolding:** Next.js App Router with TypeScript strict mode.
+- [x] **Arabic RTL Design:** Native `dir="rtl"` support, Cairo typography, and responsive mobile-first Tailwind design system.
+- [x] **Environment Validation:** `lib/env.ts` with Zod validation and protection against exposing secret keys through `NEXT_PUBLIC_` prefixes.
+- [x] **Database Architecture:** Complete Prisma schema modeling all 17 domain entities and 9 authoritative statuses, using Prisma 7 with the PostgreSQL driver adapter.
+
+### Authentication & Security
+
+- [x] **Authentication Core:** Better Auth integration, including API route handlers, React authentication client, and localized Arabic authentication flows:
+  - Login and Registration.
+  - Forgot Password and Reset Password.
+  - Email Verification.
+- [x] **Server-Side Authorization:** `lib/auth/guards.ts` implementing:
+  - `requireUser`
+  - `requireRole`
+  - `requireAuthorityScope`
+  - `requireReportAccess` (IDOR prevention).
+  - Immediate access revocation checks for suspended accounts.
+- [x] **Immutable Audit Logging:** `lib/audit/logger.ts` for recording sensitive system actions.
+- [x] **Report Lifecycle Management:** `lib/reports/lifecycle.ts` enforcing the authoritative 9-status state machine and generating collision-resistant `MD-XXXX-XXXX` report references.
+
+### Automated Testing & Quality Assurance
+
+- [x] **Vitest:** 30 unit tests covering lifecycle transitions, role guards, IDOR prevention, and environment validation.
+- [x] **Playwright:** 4 E2E test suites covering:
+  - Arabic RTL rendering.
+  - Emergency guidance banner.
+  - Unauthenticated dashboard protection.
+  - Registration mismatch validation.
+  - Generic password recovery feedback.
+- [x] **ESLint & TypeScript:** Zero errors and zero warnings.
+- [x] **Production Build:** `npm run build` completes successfully.
+
+### CI/CD Pipeline
+
+- [x] **GitHub Actions:** `.github/workflows/ci.yml` configured to automate:
+  - ESLint checks.
+  - TypeScript type checking.
+  - Prisma schema validation.
+  - Unit testing.
+  - Production build verification.
 
 ---
 
 ## 7. Phase 1 Boundaries & Outstanding Dependencies
 
-- **Current Boundary:** Phase 1 complete. Core report creation, map pins, Cloudinary media uploads, Resend emails, and Gemini AI validation are scheduled for Phase 2, Phase 3, and Phase 4.
-- **External Credentials for Next Phases:**
-  - `DATABASE_URL` (Managed Neon or local PostgreSQL instance)
-  - `GEMINI_API_KEY` (Required for Phase 3 image validation)
-  - `CLOUDINARY_API_KEY` & `CLOUDINARY_API_SECRET` (Required for Phase 3 private media)
-  - `RESEND_API_KEY` (Required for Phase 4 transactional emails)
+### Current Development Scope
+
+**Phase 1 is complete.** The current release establishes the project's core architecture, authentication, authorization, database foundation, report lifecycle management, and automated quality checks.
+
+The following capabilities are scheduled for subsequent development phases:
+
+| Feature                     | Planned Phase |
+| --------------------------- | ------------- |
+| Core report creation        | Phase 2       |
+| Interactive map pins        | Phase 2       |
+| Cloudinary media uploads    | Phase 3       |
+| Gemini AI image validation  | Phase 3       |
+| Resend transactional emails | Phase 4       |
+
+### External Service Dependencies
+
+The following credentials will be required as their respective integrations are implemented:
+
+| Environment Variable    | Purpose                                      |
+| ----------------------- | -------------------------------------------- |
+| `DATABASE_URL`          | Managed Neon or local PostgreSQL connection. |
+| `GEMINI_API_KEY`        | Gemini AI image validation (Phase 3).        |
+| `CLOUDINARY_API_KEY`    | Cloudinary media integration (Phase 3).      |
+| `CLOUDINARY_API_SECRET` | Secure private media management (Phase 3).   |
+| `RESEND_API_KEY`        | Transactional email delivery (Phase 4).      |
+
+---
+
+<p align="center">
+  <strong>Madinaty — Building Better Communities Through Digital Governance.</strong>
+  <br />
+  An initiative focused on transparency, accountability, and smarter municipal services.
+</p>
