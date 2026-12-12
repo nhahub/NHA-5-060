@@ -1,3 +1,4 @@
+<img width="2560" height="1440" alt="Madinaty_DEPI_Infographic" src="https://github.com/user-attachments/assets/eb4e753e-70ec-4583-ac4d-f977cb89cdc7" />
 # مدينتي — Madinaty
 
 > **المنصة الوطنية الموحدة للإبلاغ عن مشاكل البنية التحتية والبيئة ومتابعتها**  
